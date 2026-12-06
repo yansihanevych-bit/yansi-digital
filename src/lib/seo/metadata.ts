@@ -30,7 +30,6 @@
 // in this file (DB hiccup or empty override both just mean "use the
 // defaults").
 import type { Metadata } from "next";
-import type { Locale } from "@/i18n/routing";
 import { getSiteGeneral, getSiteDefaultSeo } from "@/lib/settings";
 import { resolvePageSeo } from "@/lib/pages/resolve-page-seo";
 import { resolveEntitySeo } from "@/lib/seo/resolve-entity-seo";
@@ -46,28 +45,20 @@ function logicalPathOf(prefixedPath: string): string {
   return prefixedPath;
 }
 
-function localeOf(prefixedPath: string): Locale {
-  if (prefixedPath === "/uk" || prefixedPath.startsWith("/uk/")) return "uk";
-  if (prefixedPath === "/de" || prefixedPath.startsWith("/de/")) return "de";
-  if (prefixedPath === "/fr" || prefixedPath.startsWith("/fr/")) return "fr";
-  if (prefixedPath === "/pl" || prefixedPath.startsWith("/pl/")) return "pl";
-  if (prefixedPath === "/cs" || prefixedPath.startsWith("/cs/")) return "cs";
-  return "en";
+function localeOf(prefixedPath: string): "en" | "uk" {
+  return prefixedPath === "/uk" || prefixedPath.startsWith("/uk/") ? "uk" : "en";
 }
 
-function localeVariant(logicalPath: string, locale: Locale): string {
+function localeVariant(logicalPath: string, locale: "en" | "uk"): string {
   if (locale === "en") return logicalPath;
-  const prefix = `/${locale}`;
-  return logicalPath === "/" ? prefix : `${prefix}${logicalPath}`;
+  return logicalPath === "/" ? "/uk" : `/uk${logicalPath}`;
 }
 
 /** A bilingual override field only counts if the value for THIS locale is
  * actually filled in — an editor who only translated the English title
  * shouldn't accidentally blank out the Ukrainian one. */
-function pick(value: BilingualText | undefined, locale: Locale): string | undefined {
-  if (!value) return undefined;
-  const localeKey = locale as "en" | "uk";
-  const v = value[localeKey]?.trim();
+function pick(value: BilingualText | undefined, locale: "en" | "uk"): string | undefined {
+  const v = value?.[locale]?.trim();
   return v || undefined;
 }
 

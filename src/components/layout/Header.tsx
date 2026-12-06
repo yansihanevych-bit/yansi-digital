@@ -144,8 +144,7 @@ export function Header({ locale }: { locale: Locale }) {
               </div>
             </div>
           </div>
-
-          {/* AI Video hidden until content is ready */}
+          {/* AI Video hidden from menu until content is ready */}
           <Link href="/cases">{t(siteDict, locale, "nav_cases")}</Link>
           <Link href="/blog">{t(siteDict, locale, "nav_blog")}</Link>
           <Link href="/contact">{t(siteDict, locale, "nav_contact_link")}</Link>
@@ -158,18 +157,6 @@ export function Header({ locale }: { locale: Locale }) {
             </button>
             <button type="button" className={locale === "uk" ? "active" : ""} onClick={() => switchLocale("uk")}>
               UA
-            </button>
-            <button type="button" className={locale === "de" ? "active" : ""} onClick={() => switchLocale("de")}>
-              DE
-            </button>
-            <button type="button" className={locale === "fr" ? "active" : ""} onClick={() => switchLocale("fr")}>
-              FR
-            </button>
-            <button type="button" className={locale === "pl" ? "active" : ""} onClick={() => switchLocale("pl")}>
-              PL
-            </button>
-            <button type="button" className={locale === "cs" ? "active" : ""} onClick={() => switchLocale("cs")}>
-              CS
             </button>
           </div>
           <button type="button" className="btn-ghost" onClick={openBookCall}>
@@ -210,18 +197,6 @@ export function Header({ locale }: { locale: Locale }) {
             </button>
             <button type="button" className={locale === "uk" ? "active" : ""} onClick={() => switchLocale("uk")}>
               UA
-            </button>
-            <button type="button" className={locale === "de" ? "active" : ""} onClick={() => switchLocale("de")}>
-              DE
-            </button>
-            <button type="button" className={locale === "fr" ? "active" : ""} onClick={() => switchLocale("fr")}>
-              FR
-            </button>
-            <button type="button" className={locale === "pl" ? "active" : ""} onClick={() => switchLocale("pl")}>
-              PL
-            </button>
-            <button type="button" className={locale === "cs" ? "active" : ""} onClick={() => switchLocale("cs")}>
-              CS
             </button>
           </div>
           <button type="button" className="mobile-menu-close" aria-label="Close menu" onClick={closeMobile}>
@@ -295,8 +270,7 @@ export function Header({ locale }: { locale: Locale }) {
               </div>
             </div>
           </div>
-
-          {/* AI Video hidden until content is ready */}
+          {/* AI Video hidden from menu until content is ready */}
           <Link href="/cases" className="m-top-link" onClick={closeMobile}>
             {t(siteDict, locale, "nav_cases")}
           </Link>

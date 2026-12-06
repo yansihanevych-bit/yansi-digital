@@ -1,17 +1,18 @@
 :root {
-  /* Phase 3: Ember & Afterglow Palette */
-  --c-text: #E8E0D0;
-  --c-glow: #E0A17B;
-  --c-accent: #A6533D;
-  --c-ember: #D97E5C;
-  --c-dark: #171412;
-  --c-bg: #0F0C0A;
-  --c-bg-alt: #1A1613;
-  --c-footer: #0C0A08;
-  --c-gold: #E0A17B;
-  --c-hover: #C0885A;
+  /* Warm Copper Editorial palette (art-direction brief) */
+  --c-bg: #151413;
+  --c-dark: #1D1A18;
+  --c-footer: #121110;
+  --c-elevated: #27221F;
+  --c-text: #F1EEE9;
+  --c-muted: #B6ACA5;
+  --c-subtle: #837A74;
+  --c-accent: #B66A43;
+  --c-hover: #D18B62;
   --c-red: #A6533D;
+  --c-gold: #E5B18B;
   --c-maroon: #7A3D2D;
+  --c-border: rgba(241, 238, 233, 0.10);
 
   color-scheme: dark;
 }

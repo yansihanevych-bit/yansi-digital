@@ -831,7 +831,8 @@ h1.hero-title .hl-2 {
 }
 
 /* ================= SCROLL-REVEAL "OUR TOOLS" PANEL ================= */
-/* Sticky-footer-reveal trick (a common pattern for partner strips). The naive version of this recipe —
+/* Sticky-footer-reveal trick (the same one wezom.com.ua/ua uses for its
+ * "Ми сертифіковані партнери" strip). The naive version of this recipe —
  * just a negative margin pulling .tools-reveal up under .page-shell —
  * does NOT work: a negative margin only moves where the *next sibling*
  * starts in flow, it doesn't shrink .page-shell's own painted box, so

@@ -1,5 +1,4 @@
 import { z } from "zod";
-import type { Locale } from "@/i18n/routing";
 
 export const bilingualText = z.object({
   en: z.string(),
@@ -7,8 +6,8 @@ export const bilingualText = z.object({
 });
 export type BilingualText = z.infer<typeof bilingualText>;
 
-export function resolveBilingual(value: BilingualText, locale: Locale): string {
-  return value[locale as keyof typeof value] || value.en;
+export function resolveBilingual(value: BilingualText, locale: "en" | "uk"): string {
+  return value[locale];
 }
 
 const safeHref = z

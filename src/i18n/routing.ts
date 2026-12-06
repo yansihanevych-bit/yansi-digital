@@ -1,8 +1,9 @@
 import { defineRouting } from 'next-intl/routing';
 
-// Site supports 6 languages: English (default, unprefixed), Ukrainian, German, French, Polish, Czech
+// Site is bilingual: English (default, unprefixed URLs — matches the
+// original site's primary market) and Ukrainian (prefixed with /uk).
 export const routing = defineRouting({
-  locales: ['en', 'uk', 'de', 'fr', 'pl', 'cs'],
+  locales: ['en', 'uk'],
   defaultLocale: 'en',
   localePrefix: 'as-needed',
 });
