@@ -1,0 +1,317 @@
+/* Shared layout for the standalone lead-gen tools (UTM Generator, Google
+   Ads Generator) — a lighter hero + two-column app shell. */
+.tool-hero {
+  position: relative;
+  min-height: 46svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 168px;
+  padding-bottom: 50px;
+  overflow: hidden;
+  background: #0d0603;
+}
+.tool-hero .hero-flame {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 159, 67, 0.55), transparent 45%),
+    radial-gradient(circle at 70% 50%, rgba(255, 107, 0, 0.55), transparent 50%),
+    linear-gradient(180deg, #1a0b04 0%, #0d0603 100%);
+}
+.tool-hero h1 {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1.03;
+  max-width: 960px;
+  position: relative;
+  z-index: 2;
+}
+.tool-hero h1 .hl-2 {
+  background: linear-gradient(90deg, var(--c-accent) 0%, var(--c-red) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tool-hero .hero-sub {
+  margin-top: 20px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 245, 239, 0.78);
+  position: relative;
+  z-index: 2;
+}
+
+.app-section {
+  padding: 60px 0;
+  position: relative;
+}
+.app-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-card {
+  background: rgba(255, 138, 0, 0.05);
+  border: 1px solid rgba(255, 138, 0, 0.15);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+.form-card .section-title {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.tool-form-group {
+  margin-bottom: 20px;
+}
+.tool-form-group label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-gold);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.tool-form-group input,
+.tool-form-group select,
+.tool-form-group textarea {
+  width: 100%;
+  background: rgba(255, 138, 0, 0.08);
+  border: 1px solid rgba(255, 138, 0, 0.35);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+.tool-form-group input:focus,
+.tool-form-group select:focus,
+.tool-form-group textarea:focus {
+  outline: none;
+  border-color: var(--c-accent);
+  background: rgba(255, 138, 0, 0.12);
+}
+.tool-form-group .char-counter {
+  font-size: 11px;
+  color: rgba(255, 245, 239, 0.5);
+  margin-top: 6px;
+  text-align: right;
+}
+.tool-form-group .char-counter.error {
+  color: var(--c-red);
+}
+.tool-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .tool-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+button.source-btn {
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 138, 0, 0.35);
+  background: transparent;
+  color: rgba(255, 245, 239, 0.7);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+button.source-btn:hover,
+button.source-btn.active {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: #140900;
+  font-weight: 700;
+}
+
+.output-card {
+  background: rgba(255, 138, 0, 0.08);
+  border: 1px solid rgba(255, 138, 0, 0.25);
+  border-radius: 12px;
+  padding: 24px;
+  position: sticky;
+  top: 100px;
+}
+@media (max-width: 900px) {
+  .output-card {
+    position: static;
+  }
+}
+.output-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-gold);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.url-preview {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 138, 0, 0.2);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--c-accent);
+  word-break: break-all;
+  margin-bottom: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.tool-action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+button.btn-tool-action {
+  padding: 12px 16px;
+  background: var(--c-accent);
+  color: #140900;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+button.btn-tool-action:hover {
+  background: var(--c-hover);
+}
+.variable-list {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 12px;
+  margin-top: 20px;
+}
+.variable-list .vl-title {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.variable-list p {
+  color: rgba(255, 245, 239, 0.6);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.variable-code {
+  font-family: var(--font-jetbrains-mono);
+  color: var(--c-gold);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  background: none;
+  border: none;
+  font-size: 12px;
+}
+.variable-code:hover {
+  background: rgba(255, 138, 0, 0.2);
+}
+.success-message {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #86efac;
+  font-size: 13px;
+  margin-top: 12px;
+  display: none;
+}
+.success-message.show {
+  display: block;
+}
+
+/* Google Ads Generator result cards */
+.ad-group {
+  background: rgba(255, 138, 0, 0.04);
+  border: 1px solid rgba(255, 138, 0, 0.15);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+.ad-group-name {
+  font-family: var(--font-jetbrains-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 12px;
+}
+.ad-preview {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.ad-preview .headline {
+  color: #8ab4f8;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.ad-preview .description {
+  font-size: 13.5px;
+  color: rgba(255, 245, 239, 0.75);
+}
+.ad-stats {
+  font-size: 12px;
+  color: rgba(255, 245, 239, 0.5);
+}
+.result-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+button.btn-export {
+  padding: 12px 18px;
+  background: var(--c-accent);
+  color: #140900;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+button.btn-export:hover {
+  background: var(--c-hover);
+}
+.warning {
+  color: var(--c-red);
+  font-size: 12px;
+}
+
+/* Standalone tool footer (still reuses the site footer visually) */
+.tool-footer-note {
+  font-size: 12px;
+  color: rgba(255, 245, 239, 0.5);
+}

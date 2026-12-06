@@ -1,0 +1,40 @@
+import { bi } from "./detail-pages/bi";
+
+// Content for the /google-ads-generator tool, ported from
+// google-ads-generator.html. Ukrainian is a genuine new translation.
+export const googleAdsGeneratorContent = {
+  eyebrow: bi("Google Ads Generator", "Генератор кампаній Google Ads"),
+  heroHl1: bi("Generate", "Створюйте"),
+  heroHl2: bi("campaigns in minutes", "кампанії за хвилини"),
+  lead: bi(
+    "Turn keywords into structured Google Ads campaigns. Auto-generate ad groups, headlines, and descriptions that convert.",
+    "Перетворюйте ключові слова на структуровані кампанії Google Ads. Автоматично генеруйте групи оголошень, заголовки й описи, що конвертують.",
+  ),
+  keywordsTitle: bi("Keywords", "Ключові слова"),
+  keywordsLabel: bi("Paste your keywords (one per line)", "Вставте ключові слова (по одному в рядку)"),
+  keywordsPlaceholder: "buy tissot watches\ntissot prx\ntissot seastar\ntissot gentleman",
+  settingsTitle: bi("Campaign Settings", "Налаштування кампанії"),
+  campaignNameLabel: bi("Campaign Name", "Назва кампанії"),
+  campaignNamePlaceholder: "Summer Sale 2024",
+  finalUrlLabel: bi("Final URL", "Кінцевий URL"),
+  path1Label: bi("Display Path (Path 1)", "Шлях відображення (Path 1)"),
+  path1Placeholder: "watches",
+  path2Label: bi("Display Path (Path 2)", "Шлях відображення (Path 2)"),
+  path2Placeholder: "tissot",
+  templatesTitle: bi("Headline & Description Templates", "Шаблони заголовків і описів"),
+  h1Label: bi("Headline 1 Template", "Заголовок 1 (шаблон)"),
+  h2Label: bi("Headline 2 Template", "Заголовок 2 (шаблон)"),
+  h3Label: bi("Headline 3 Template", "Заголовок 3 (шаблон)"),
+  h2Default: "Buy {keyword}",
+  h3Default: "Official Store",
+  d1Label: bi("Description 1", "Опис 1"),
+  d1Default: bi("Wide selection. Fast delivery.", "Великий вибір. Швидка доставка."),
+  d2Label: bi("Description 2", "Опис 2"),
+  d2Default: bi("Order online today.", "Замовляйте онлайн вже сьогодні."),
+  generateBtn: bi("🚀 Generate Campaign", "🚀 Згенерувати кампанію"),
+  emptyKeywordsError: bi("Please enter at least one keyword", "Введіть хоча б одне ключове слово"),
+  downloadCsv: bi("📥 Download CSV", "📥 Завантажити CSV"),
+  copyAll: bi("📋 Copy All", "📋 Копіювати все"),
+  copiedAll: bi("✓ Campaign data copied to clipboard!", "✓ Дані кампанії скопійовано в буфер обміну!"),
+  adGroupPrefix: bi("Ad Group:", "Група оголошень:"),
+};

@@ -1,0 +1,311 @@
+/* ================= POLICIES ================= */
+.policies-page {
+  padding-top: 168px;
+  padding-bottom: 80px;
+  min-height: 100vh;
+}
+.page-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.page-header h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin-bottom: 12px;
+}
+.page-header p {
+  font-size: 16px;
+  color: rgba(255, 245, 239, 0.72);
+}
+.policies-content {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.policy-section {
+  margin-bottom: 48px;
+}
+.policy-section h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--c-gold);
+}
+.policy-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: var(--c-text);
+}
+.policy-section p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 245, 239, 0.78);
+  margin-bottom: 12px;
+}
+.policy-section ul,
+.policy-section ol {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+.policy-section li {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 245, 239, 0.78);
+  margin-bottom: 8px;
+}
+.policy-section strong {
+  color: var(--c-text);
+  font-weight: 600;
+}
+.policy-section a {
+  color: var(--c-gold);
+}
+.policy-section a:hover {
+  color: var(--c-accent);
+}
+
+/* ================= CALCULATOR WIZARD ================= */
+.calculator-page {
+  min-height: 100vh;
+  padding-top: 168px;
+  padding-bottom: 80px;
+}
+.step-indicator {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 245, 239, 0.2);
+  transition: all 0.3s;
+}
+.step-dot.active {
+  background: var(--c-accent);
+  transform: scale(1.3);
+}
+.step {
+  display: none;
+  animation: fadeIn 0.4s;
+}
+.step.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.step-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.step-header h2 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin-bottom: 12px;
+}
+.step-header p {
+  font-size: 16px;
+  color: rgba(255, 245, 239, 0.72);
+}
+.step-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+@media (max-width: 640px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.option-card {
+  padding: 24px;
+  border: 2px solid rgba(255, 138, 0, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 138, 0, 0.04);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+.option-card:hover {
+  border-color: rgba(255, 138, 0, 0.35);
+  background: rgba(255, 138, 0, 0.08);
+}
+.option-card.selected {
+  border-color: var(--c-accent);
+  background: rgba(255, 138, 0, 0.15);
+}
+.option-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 138, 0, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 138, 0, 0.04);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.checkbox-item:hover {
+  background: rgba(255, 138, 0, 0.12);
+}
+.checkbox-item input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--c-accent);
+}
+.checkbox-label {
+  flex: 1;
+}
+.checkbox-label strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.checkbox-label span {
+  font-size: 13px;
+  color: rgba(255, 245, 239, 0.65);
+}
+.step-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 14px 32px;
+  border-radius: 100px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 138, 0, 0.4);
+  color: var(--c-text);
+}
+.btn-secondary:hover {
+  border-color: var(--c-hover);
+  background: rgba(255, 90, 0, 0.08);
+}
+.btn-primary {
+  background: var(--c-accent);
+  color: #140900;
+  font-weight: 700;
+}
+.btn-primary:hover {
+  background: var(--c-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.summary-box {
+  background: rgba(255, 138, 0, 0.08);
+  border: 1px solid rgba(255, 138, 0, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+.summary-box h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-gold);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.summary-item {
+  font-size: 14px;
+  color: rgba(255, 245, 239, 0.8);
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 138, 0, 0.1);
+}
+.summary-item:last-child {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.form-field {
+  margin-bottom: 20px;
+}
+.form-field label {
+  display: block;
+  font-family: var(--font-jetbrains-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 245, 239, 0.7);
+  margin-bottom: 8px;
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 245, 239, 0.28);
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: var(--font-manrope);
+  font-size: 14.5px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--c-gold);
+  background: rgba(255, 138, 0, 0.1);
+  outline: none;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: rgba(255, 245, 239, 0.45);
+}
+.calc-success {
+  text-align: center;
+  padding: 60px 0;
+}
+.calc-success .big-check {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: #140900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}

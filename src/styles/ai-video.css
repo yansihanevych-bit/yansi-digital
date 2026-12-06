@@ -1,0 +1,764 @@
+/* ================= AI VIDEO PAGE =================
+ * Everything here is built from the site's existing tokens and card/pill
+ * idioms (see .tag / .side-card / .process-item elsewhere) — no new colors,
+ * fonts, or visual language, per this page's own design brief: it should
+ * read as a new YanSi page, not a separate microsite.
+ *
+ * The section below this comment (up to "CINEMATIC REDESIGN") is the
+ * original, simpler content styling and is still shared with the
+ * comparison table and AI+Human split used by the redesigned page. The
+ * "CINEMATIC REDESIGN" section further down is new: hero, manifesto,
+ * marquee, capabilities, process, idea/possibilities, showcase, loop and
+ * grain, all namespaced under `.avx-*` and used only on /videoproduction. */
+
+/* AI + Human two-column split and its "Better Creative" result badge. */
+.ai-human-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 720px) {
+  .ai-human-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.ai-human-result {
+  text-align: center;
+  margin-top: 36px;
+  position: relative;
+  z-index: 2;
+}
+.ai-human-result .result-badge {
+  display: inline-flex;
+  font-family: var(--font-unbounded);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 15px 32px;
+  border-radius: 100px;
+  background: var(--c-accent);
+  color: #140900;
+}
+
+/* Featured Work placeholder badge, sitting where a real metric/result
+ * would normally go once real projects replace this section. */
+.coming-soon-tag {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  border: 1px solid rgba(255, 179, 71, 0.35);
+  border-radius: 100px;
+  padding: 6px 14px;
+  display: inline-block;
+}
+
+/* AI vs Traditional comparison table — no prior table pattern existed
+ * elsewhere, so this is new, but built with the same borders/tokens/radius
+ * as the rest of the page rather than a generic browser table. */
+.compare-scroll {
+  overflow-x: auto;
+  position: relative;
+  z-index: 2;
+}
+.compare-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  border: 1px solid rgba(255, 245, 239, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.compare-table th,
+.compare-table td {
+  padding: 16px 22px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 245, 239, 0.1);
+  font-size: 14.5px;
+}
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+.compare-table th {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 245, 239, 0.55);
+  font-weight: 500;
+  background: rgba(255, 245, 239, 0.03);
+}
+.compare-table td:first-child {
+  color: rgba(255, 245, 239, 0.6);
+}
+.compare-table td:last-child {
+  color: var(--c-gold);
+  font-weight: 600;
+}
+
+/* ================= CINEMATIC REDESIGN =================
+ * Everything below is scoped to /videoproduction via `.avx-*` class names
+ * and is never referenced from any other page. Colors/fonts/radii reuse
+ * the tokens above (--c-accent/--c-gold/--c-text, --font-unbounded,
+ * --font-jetbrains-mono) and the existing pill/card idioms — nothing new
+ * is introduced at the design-token level, only new composition. Motion
+ * is driven from the matching .tsx files via GSAP; the CSS below sets up
+ * the static layout each animation reads from, plus the few effects that
+ * are cheaper as pure CSS (the marquee loop, the capability hover-expand,
+ * film grain). `prefers-reduced-motion` is handled primarily in JS (every
+ * animated component swaps to a plain opacity fade — see gsapReduced.ts),
+ * with a couple of CSS-only fallbacks below for the parts that are pure
+ * CSS animation (marquee, grain). */
+
+.avx-page {
+  position: relative;
+}
+
+/* ---- Film grain ---- */
+.avx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-repeat: repeat;
+}
+@media (max-width: 720px) {
+  .avx-grain {
+    opacity: 0.025;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avx-grain {
+    opacity: 0.02;
+  }
+}
+
+/* ---- Hero ---- */
+.avx-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 120px;
+  padding-bottom: 80px;
+  overflow: hidden;
+  background: #0d0603;
+}
+.avx-hero-bg {
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  will-change: transform;
+}
+.avx-hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 159, 67, 0.5), transparent 45%),
+    radial-gradient(circle at 72% 55%, rgba(255, 107, 0, 0.5), transparent 50%),
+    radial-gradient(circle at 50% 85%, rgba(255, 61, 0, 0.45), transparent 55%),
+    linear-gradient(180deg, #1a0b04 0%, #0d0603 100%);
+  filter: blur(10px);
+}
+.avx-hero-embers {
+  z-index: 1;
+}
+.avx-hero-content {
+  position: relative;
+  z-index: 3;
+}
+.avx-hero-breadcrumb {
+  margin-bottom: 18px;
+}
+.avx-hero-eyebrow {
+  margin-bottom: 26px;
+}
+.avx-hero-title {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(38px, 6.8vw, 88px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1.03;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+}
+.avx-hero-line {
+  display: block;
+}
+.avx-hl-1 {
+  color: var(--c-text);
+}
+.avx-hl-2 {
+  background: linear-gradient(90deg, var(--c-accent) 0%, var(--c-red) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.avx-hero-lead {
+  margin-top: 28px;
+  max-width: 560px;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: rgba(255, 245, 239, 0.78);
+}
+.avx-hero-cta {
+  margin-top: 42px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.avx-magnetic {
+  display: inline-block;
+}
+.avx-hero-scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  left: 32px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 245, 239, 0.5);
+}
+.avx-hero-scroll-cue span {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(var(--c-accent), transparent);
+  animation: avxPulseBar 2s ease-in-out infinite;
+}
+@keyframes avxPulseBar {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (max-width: 720px) {
+  .avx-hero-scroll-cue {
+    left: 20px;
+  }
+}
+
+/* ---- Manifesto ---- */
+.avx-manifesto {
+  text-align: center;
+}
+.avx-manifesto .wrap {
+  max-width: 900px;
+}
+.avx-manifesto-title {
+  font-size: clamp(32px, 5.6vw, 64px);
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.avx-manifesto-line {
+  display: block;
+}
+.avx-manifesto-accent {
+  color: var(--c-gold);
+}
+.avx-manifesto-lead {
+  margin: 28px auto 0;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 245, 239, 0.75);
+}
+.avx-manifesto-quote {
+  margin: 36px auto 0;
+  border-left: 3px solid var(--c-accent);
+  padding-left: 20px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--c-text);
+  max-width: 560px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+/* ---- Marquee ---- */
+.avx-marquee {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 245, 239, 0.1);
+  border-bottom: 1px solid rgba(255, 245, 239, 0.1);
+  padding: 26px 0;
+  background: #150800;
+}
+.avx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: avxMarqueeScroll 32s linear infinite;
+}
+.avx-marquee-set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.avx-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-family: var(--font-unbounded);
+  font-size: clamp(20px, 3vw, 34px);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(255, 245, 239, 0.85);
+  white-space: nowrap;
+  padding: 0 28px;
+}
+.avx-marquee-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  flex: 0 0 auto;
+}
+@keyframes avxMarqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avx-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* ---- Capabilities ---- */
+.avx-cap-list {
+  list-style: none;
+  position: relative;
+  z-index: 2;
+}
+.avx-cap-desktop {
+  display: block;
+}
+.avx-cap-mobile {
+  display: none;
+}
+.avx-cap-row {
+  border-top: 1px solid rgba(255, 245, 239, 0.12);
+  padding: 26px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+  transition: padding 0.3s ease;
+}
+.avx-cap-list.avx-cap-desktop li.avx-cap-row:last-child {
+  border-bottom: 1px solid rgba(255, 245, 239, 0.12);
+}
+.avx-cap-row.is-active {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+.avx-cap-idx {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  color: rgba(255, 245, 239, 0.4);
+  flex: 0 0 40px;
+}
+.avx-cap-title {
+  font-family: var(--font-unbounded);
+  font-size: clamp(19px, 2.4vw, 28px);
+  font-weight: 600;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.avx-cap-row.is-active .avx-cap-title {
+  color: var(--c-gold);
+  transform: translateX(6px);
+}
+.avx-cap-accent-line {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 1px;
+  background: rgba(255, 245, 239, 0.15);
+  align-self: center;
+  position: relative;
+  overflow: hidden;
+}
+.avx-cap-accent-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.avx-cap-row.is-active .avx-cap-accent-line::after {
+  transform: scaleX(1);
+}
+.avx-cap-body {
+  flex-basis: 100%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  color: rgba(255, 245, 239, 0.68);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 640px;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease;
+}
+.avx-cap-row.is-active .avx-cap-body {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avx-cap-body,
+  .avx-cap-title,
+  .avx-cap-accent-line::after {
+    transition: none;
+  }
+}
+
+/* Mobile accordion */
+.avx-cap-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: none;
+  border: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 20px 0;
+}
+.avx-cap-mobile .avx-cap-row {
+  padding: 0;
+  border-top: 1px solid rgba(255, 245, 239, 0.12);
+  display: block;
+}
+.avx-cap-mobile .avx-cap-row:last-child {
+  border-bottom: 1px solid rgba(255, 245, 239, 0.12);
+}
+.avx-cap-chevron {
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--c-gold);
+  border-bottom: 2px solid var(--c-gold);
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+.avx-cap-toggle[aria-expanded="true"] .avx-cap-chevron {
+  transform: rotate(-135deg);
+}
+.avx-cap-panel .avx-cap-body {
+  max-height: none;
+  opacity: 1;
+  overflow: visible;
+  padding-bottom: 20px;
+}
+
+@media (max-width: 899px) {
+  .avx-cap-desktop {
+    display: none;
+  }
+  .avx-cap-mobile {
+    display: block;
+  }
+}
+
+/* ---- Process (pinned cinematic stage) ---- */
+.avx-process-section {
+  padding: 100px 0 0;
+  background: #170a04;
+  overflow: hidden;
+}
+.avx-process-section .wrap {
+  padding-bottom: 60px;
+}
+.avx-process-desktop-only {
+  display: block;
+}
+.avx-process-mobile-only {
+  display: none;
+}
+.avx-process-pin {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.avx-process-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  width: 100%;
+}
+.avx-process-visual-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 245, 239, 0.12);
+  overflow: hidden;
+}
+.avx-process-visual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 24px;
+}
+.avx-process-visual-num {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 245, 239, 0.7);
+}
+.avx-process-visual-0 {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 159, 67, 0.55), transparent 60%), #1a0b04;
+}
+.avx-process-visual-1 {
+  background: radial-gradient(circle at 70% 40%, rgba(255, 107, 0, 0.55), transparent 60%), #170a04;
+}
+.avx-process-visual-2 {
+  background: radial-gradient(circle at 50% 70%, rgba(255, 61, 0, 0.5), transparent 60%), #1a0b04;
+}
+.avx-process-visual-3 {
+  background: radial-gradient(circle at 40% 60%, rgba(255, 179, 71, 0.5), transparent 60%), #170a04;
+}
+.avx-process-visual-4 {
+  background: radial-gradient(circle at 65% 65%, rgba(255, 45, 0, 0.5), transparent 60%), #1a0b04;
+}
+.avx-process-visual-5 {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 138, 0, 0.55), transparent 60%), #170a04;
+}
+.avx-process-text-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.avx-process-step-text p {
+  margin-top: 8px;
+  color: rgba(255, 245, 239, 0.68);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 440px;
+}
+.avx-process-num-label {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--c-gold);
+}
+
+.avx-process-m-block {
+  padding: 40px 0;
+  border-top: 1px solid rgba(255, 245, 239, 0.12);
+}
+.avx-process-m-block:last-child {
+  border-bottom: 1px solid rgba(255, 245, 239, 0.12);
+}
+.avx-process-m-block .avx-process-visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.avx-process-m-block .avx-process-num-label {
+  margin-bottom: 8px;
+}
+.avx-process-m-block p {
+  color: rgba(255, 245, 239, 0.68);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 899px) {
+  .avx-process-desktop-only {
+    display: none;
+  }
+  .avx-process-mobile-only {
+    display: block;
+  }
+  .avx-process-section {
+    padding-bottom: 20px;
+  }
+}
+@media (max-width: 1023px) and (min-width: 900px) {
+  .avx-process-stage {
+    gap: 40px;
+  }
+}
+
+/* ---- Idea → Possibilities ---- */
+.avx-idea-pin {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.avx-branch-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.avx-branch-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.avx-branch-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(var(--c-accent), rgba(255, 138, 0, 0.15));
+  transform-origin: top;
+}
+.avx-branch {
+  padding: 6px 0;
+}
+.avx-branch-pill {
+  display: inline-flex;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  padding: 12px 22px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 245, 239, 0.16);
+  color: rgba(255, 245, 239, 0.9);
+  background: rgba(255, 245, 239, 0.03);
+  white-space: nowrap;
+}
+.avx-branch-column-mobile {
+  gap: 0;
+}
+.avx-branch-m {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.avx-branch-line-static {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(var(--c-accent), rgba(255, 138, 0, 0.15));
+}
+
+/* ---- AI + Human (redesign hooks; base grid/result styles above) ---- */
+.avx-ah-left,
+.avx-ah-right {
+  will-change: transform, opacity;
+}
+.avx-ah-result {
+  will-change: clip-path, opacity;
+}
+
+/* ---- Featured Work (stacked cinematic cards) ---- */
+.avx-showcase-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.avx-showcase-card {
+  position: sticky;
+  top: 110px;
+  background: #1a0b04;
+  border: 1px solid rgba(255, 245, 239, 0.12);
+  border-radius: 22px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.avx-showcase-idx {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: rgba(255, 245, 239, 0.45);
+  letter-spacing: 0.08em;
+}
+.avx-showcase-frame {
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  background: radial-gradient(circle at 40% 30%, rgba(255, 138, 0, 0.35), transparent 60%), #170a04;
+  border: 1px solid rgba(255, 245, 239, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avx-showcase-frame-tag {
+  font-size: 13px;
+  color: rgba(255, 245, 239, 0.5);
+}
+.avx-showcase-meta h3 {
+  font-size: clamp(20px, 2.4vw, 28px);
+  margin-bottom: 10px;
+}
+.avx-showcase-meta p {
+  color: rgba(255, 245, 239, 0.68);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+@media (max-width: 720px) {
+  .avx-showcase-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    top: 80px;
+  }
+}
+
+/* ---- Performance loop ---- */
+.avx-loop-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.avx-loop-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-unbounded);
+  font-size: clamp(20px, 3.4vw, 36px);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+.avx-loop-arrow {
+  color: var(--c-accent);
+  font-weight: 400;
+}
+.avx-loop-final {
+  margin-top: 48px;
+  text-align: center;
+  font-family: var(--font-unbounded);
+  font-size: clamp(24px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--c-gold);
+}

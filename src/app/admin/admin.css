@@ -1,0 +1,472 @@
+/* Admin shell styling, themed with the public site's own color tokens
+   (see src/styles/tokens.css: dark background, warm off-white text, orange
+   accent) instead of a generic light UI — still a distinct, purpose-built
+   admin interface (spec §40: admin panel is a separate application), not
+   a reuse of the public site's full design system/fonts/layout. This gets
+   built out properly in Phase 2+ (page builder, block editors); for now
+   it just needs to be usable, legible, and recognizably "yan-si.io". */
+
+:root {
+  --admin-bg: #111111;
+  --admin-surface: #1a1512;
+  --admin-surface-raised: #201a16;
+  --admin-border: #33261e;
+  --admin-text: #fff5ef;
+  --admin-text-muted: #a89489;
+  --admin-accent: #ff8a00;
+  --admin-accent-hover: #ff5a00;
+  --admin-on-accent: #1a0f00;
+  --admin-danger: #ff2d00;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-root {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.admin-login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.admin-login-card h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+  color: var(--admin-text);
+}
+
+.admin-login-card p.sub {
+  color: var(--admin-text-muted);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+.admin-field {
+  margin-bottom: 16px;
+}
+
+.admin-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--admin-text);
+}
+
+.admin-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.admin-field input:focus {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 1px;
+}
+
+.admin-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--admin-accent);
+  color: var(--admin-on-accent);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.admin-btn:hover:not(:disabled) {
+  background: var(--admin-accent-hover);
+}
+
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.admin-error {
+  background: rgba(255, 45, 0, 0.12);
+  color: #ff9c85;
+  border: 1px solid rgba(255, 45, 0, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-nav {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--admin-surface);
+  border-right: 1px solid var(--admin-border);
+  padding: 20px 12px;
+}
+
+.admin-nav .brand {
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 8px 20px;
+  color: var(--admin-accent);
+}
+
+.admin-nav a,
+.admin-nav .group-label {
+  display: block;
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--admin-text);
+  text-decoration: none;
+}
+
+.admin-nav .group-label {
+  color: var(--admin-text-muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-top: 14px;
+  padding-bottom: 2px;
+}
+
+.admin-nav a:hover {
+  background: var(--admin-surface-raised);
+  color: var(--admin-accent);
+}
+
+.admin-main {
+  flex: 1;
+  padding: 32px 40px;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.admin-topbar .who {
+  font-size: 13px;
+  color: var(--admin-text-muted);
+}
+
+.admin-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-stat .label {
+  font-size: 12px;
+  color: var(--admin-text-muted);
+  margin-bottom: 6px;
+}
+
+.admin-stat .value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--admin-accent);
+}
+
+.admin-signout-btn {
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface-raised);
+  color: var(--admin-text);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin-signout-btn:hover {
+  border-color: var(--admin-accent);
+  color: var(--admin-accent);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--admin-border);
+  vertical-align: top;
+}
+
+.admin-table th {
+  color: var(--admin-text-muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--admin-surface-raised);
+}
+
+.admin-table tbody tr:hover {
+  background: var(--admin-surface-raised);
+}
+
+/* Page editor (task #37) — block list, bilingual fields, version panel. */
+
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: inherit;
+}
+
+.admin-field textarea:focus,
+.admin-field select:focus {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 1px;
+}
+
+.admin-field-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-notice {
+  background: rgba(255, 138, 0, 0.1);
+  color: var(--admin-text);
+  border: 1px solid rgba(255, 138, 0, 0.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.admin-link-btn {
+  border: none;
+  background: none;
+  color: var(--admin-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  text-align: left;
+}
+
+.admin-link-btn:hover {
+  color: var(--admin-accent-hover);
+  text-decoration: underline;
+}
+
+.admin-link-btn:disabled {
+  color: var(--admin-text-muted);
+  cursor: default;
+  text-decoration: none;
+}
+
+.admin-link-btn.danger {
+  color: var(--admin-danger);
+}
+
+.bi-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bi-field-col {
+  position: relative;
+}
+
+.bi-lang-tag {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--admin-text-muted);
+  margin-bottom: 3px;
+}
+
+.admin-block-card {
+  padding: 0;
+}
+
+.admin-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.admin-block-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-block-toggle {
+  color: var(--admin-text-muted);
+  font-size: 11px;
+}
+
+.admin-block-toolbar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 0 20px 14px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-block-body {
+  padding: 18px 20px;
+  border: none;
+  margin: 0;
+}
+
+/* Visual page builder (page-editor.tsx): EN/UK and Desktop/Mobile toggles
+   above the live-preview iframe. */
+.admin-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.admin-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--admin-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.admin-toggle-btn + .admin-toggle-btn {
+  border-left: 1px solid var(--admin-border);
+}
+
+.admin-toggle-btn.active {
+  background: var(--admin-accent);
+  color: var(--admin-on-accent);
+}
+
+/* Drag handle for reordering blocks (non-home pages only — see
+   page-editor.tsx's own comment on why the homepage never gets one). */
+.admin-drag-handle {
+  border: none;
+  background: none;
+  color: var(--admin-text-muted);
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.admin-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* "Add a block" control — a row of clickable type cards replacing the
+   plain <select> + button. */
+.admin-addblock-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-addblock-card {
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface-raised);
+  color: var(--admin-text);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-addblock-card:hover {
+  border-color: var(--admin-accent);
+  color: var(--admin-accent);
+}
+
+.admin-subitems {
+  border-top: 1px solid var(--admin-border);
+  padding-top: 12px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-subitem {
+  background: var(--admin-surface-raised);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.admin-subitem-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-text-muted);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 720px) {
+  .bi-field-row,
+  .admin-field-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

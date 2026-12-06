@@ -1,0 +1,208 @@
+.book-call-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+  padding: 20px;
+}
+.book-call-modal.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-content {
+  background: linear-gradient(135deg, #1a0f08 0%, #2a1108 100%);
+  border: 1px solid rgba(255, 138, 0, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  animation: modalSlideIn 0.3s ease;
+  position: relative;
+}
+@keyframes modalSlideIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.modal-header {
+  margin-bottom: 32px;
+}
+.modal-header h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.modal-header p {
+  font-size: 14px;
+  color: rgba(255, 245, 239, 0.65);
+}
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: rgba(255, 245, 239, 0.5);
+  font-size: 28px;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+.modal-close:hover {
+  color: var(--c-text);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+.form-group label {
+  display: block;
+  font-family: var(--font-jetbrains-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 245, 239, 0.7);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 245, 239, 0.28);
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: var(--font-manrope);
+  font-size: 14.5px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--c-gold);
+  background: rgba(255, 138, 0, 0.1);
+  outline: none;
+}
+.form-group input::placeholder {
+  color: rgba(255, 245, 239, 0.45);
+}
+
+.day-grid,
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+@media (max-width: 520px) {
+  .day-grid,
+  .time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.day-btn,
+.time-btn {
+  padding: 12px 8px;
+  border: 1px solid rgba(255, 138, 0, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 138, 0, 0.04);
+  color: var(--c-text);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.day-btn:hover,
+.time-btn:hover {
+  border-color: rgba(255, 138, 0, 0.4);
+  background: rgba(255, 138, 0, 0.08);
+}
+.day-btn.selected,
+.time-btn.selected {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: #140900;
+  font-weight: 600;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+.modal-buttons button,
+.modal-buttons a {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-submit {
+  background: var(--c-accent);
+  color: #140900;
+}
+.btn-submit:hover {
+  background: var(--c-hover);
+}
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-telegram {
+  background: transparent;
+  border: 1px solid rgba(255, 138, 0, 0.4);
+  color: var(--c-text);
+  gap: 8px;
+}
+.btn-telegram:hover {
+  border-color: var(--c-hover);
+  background: rgba(255, 90, 0, 0.08);
+}
+.btn-telegram svg {
+  width: 18px;
+  height: 18px;
+}
+.modal-success {
+  text-align: center;
+  padding: 20px 0;
+}
+.modal-success .big-check {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: #140900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
