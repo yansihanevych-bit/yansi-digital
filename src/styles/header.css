@@ -297,7 +297,7 @@ nav.links a:hover {
 }
 
 /* Redesigned as a clean top-level list with collapsible groups (inspired
- * by how wezom.com.ua/ua structures its mobile menu) instead of dumping
+ * by common mobile-menu patterns) instead of dumping
  * all ~25 sub-links flat, which is what made the old panel feel like an
  * endless scroll. The close button lives inside the panel itself — the
  * hamburger button underneath has no z-index of its own and would

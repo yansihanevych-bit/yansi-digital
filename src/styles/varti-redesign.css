@@ -1,0 +1,161 @@
+/* ============================================================
+ * Redesign layer (Varti-inspired): dark charcoal base with warm
+ * copper ambient light, alternating white content blocks, thin
+ * bordered boxes and tighter display typography. Loaded LAST in
+ * globals.css so it overrides section-level colors without touching
+ * routes, content or structure.
+ * ============================================================ */
+
+:root {
+  --rd-paper: #f3f0eb;
+  --rd-ink: #141312;
+  --rd-ink-soft: rgba(20, 19, 18, 0.66);
+  --rd-line-dark: rgba(255, 245, 239, 0.12);
+  --rd-line-light: rgba(20, 19, 18, 0.12);
+}
+
+/* Let the ambient copper light from body show through every wrapper */
+.page-shell,
+.page-shell > *,
+.sec-about,
+.sec-services,
+.sec-process,
+.sec-industries,
+.sec-cases,
+.sec-advantages,
+.sec-testimonials,
+.sec-cta,
+.sec-faq,
+.sec-roi,
+.sec-seo-text,
+.sec-services-recap {
+  background-color: transparent;
+}
+
+.page-shell {
+  background: transparent;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+.display {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1.02;
+}
+
+/* ---------- White content blocks ---------- */
+.sec-services,
+.sec-cases,
+.sec-testimonials,
+.sec-roi,
+.sec-faq {
+  background-color: var(--rd-paper);
+  color: var(--rd-ink);
+  border-radius: 0;
+}
+
+.sec-services h1,
+.sec-services h2,
+.sec-services h3,
+.sec-cases h1,
+.sec-cases h2,
+.sec-cases h3,
+.sec-testimonials h1,
+.sec-testimonials h2,
+.sec-testimonials h3,
+.sec-roi h1,
+.sec-roi h2,
+.sec-roi h3,
+.sec-faq h1,
+.sec-faq h2,
+.sec-faq h3 {
+  color: var(--rd-ink);
+}
+
+.sec-services p,
+.sec-cases p,
+.sec-testimonials p,
+.sec-roi p,
+.sec-faq p {
+  color: var(--rd-ink-soft);
+}
+
+/* ---------- Boxes ---------- */
+.card,
+.case-card,
+.adv-card,
+.testimonial-card,
+.roi-card,
+.stat-card,
+.industry-cell {
+  border: 1px solid var(--rd-line-dark);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sec-services .card,
+.sec-cases .case-card,
+.sec-testimonials .testimonial-card,
+.sec-roi .roi-card {
+  background: #ffffff;
+  border-color: var(--rd-line-light);
+  color: var(--rd-ink);
+}
+
+.sec-services .card *,
+.sec-cases .case-card *,
+.sec-testimonials .testimonial-card *,
+.sec-roi .roi-card * {
+  color: inherit;
+}
+
+/* Thin rule under every section heading, like Varti's project titles */
+.sec-services,
+.sec-cases,
+.sec-testimonials,
+.sec-faq {
+  border-top: 1px solid var(--rd-line-light);
+}
+
+/* ---------- Buttons: thin outline with offset edge ---------- */
+.btn-ghost,
+.btn-cta,
+.hero-actions a {
+  border-radius: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.sec-services .btn-ghost,
+.sec-cases .btn-ghost,
+.sec-testimonials .btn-ghost,
+.sec-roi .btn-ghost,
+.sec-faq .btn-ghost {
+  color: var(--rd-ink);
+  border-color: var(--rd-ink);
+}
+
+/* ---------- Generous spacing ---------- */
+.sec-services,
+.sec-cases,
+.sec-testimonials,
+.sec-faq,
+.sec-roi,
+.sec-process,
+.sec-advantages {
+  padding-top: clamp(80px, 11vw, 160px);
+  padding-bottom: clamp(80px, 11vw, 160px);
+}
